@@ -132,6 +132,19 @@ per-variant selection on product pages.
    Static hosting with prerendering or a small SSR layer would be needed for crawlers
    that do not run JavaScript.
 
+## Deployment
+
+The site is hosted on Vercel and deployed from GitHub.
+
+- Repository: <https://github.com/Kai-886/khazana-plus>
+- Vercel project: `khazana-plus` (team `kaif-db27`)
+- Production URL: <https://khazana-plus.vercel.app>
+- Every push to `main` builds and promotes a new production deployment.
+- Build settings: Bun install (`bun install`), `bun run build`, output `dist`,
+  Node 22+ (see `vercel.json` and `engines` in `package.json`).
+- `vercel.json` rewrites every path to `index.html` so client-side routes such
+  as `/products/iphone-15-pro` work on a hard refresh.
+
 ## Verified
 
 - `bun run build` passes (Vite production build, no warnings that block the build).
